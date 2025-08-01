@@ -5,6 +5,7 @@ import basemod.interfaces.EditKeywordsSubscriber;
 import basemod.interfaces.EditStringsSubscriber;
 import basemod.interfaces.PostInitializeSubscriber;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.evacipated.cardcrawl.mod.stslib.Keyword;
 import com.evacipated.cardcrawl.modthespire.lib.SpireInitializer;
 import com.google.gson.Gson;
@@ -30,6 +31,7 @@ public class DanmakuTheSpireMod implements EditStringsSubscriber, EditKeywordsSu
     public static String imagesPath = "danmakuResources/images/";
 
     public static boolean danmakuMode = false;
+    public static Color DEBUG_COLOR = new Color(Color.RED.r, Color.RED.g, Color.RED.b, 0.8f);
     public DanmakuTheSpireMod() {
         logger.info("Subscribe to BaseMod hooks");
         BaseMod.subscribe(this);

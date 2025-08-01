@@ -9,3 +9,5 @@ pom.xml
 .project
 *.DS_Store*
 steamresources/*
+src/main/resources/danmakuResources/images/PC Computer - Touhou Eiyashou Imperishable Night - Characters.png
+src/main/resources/danmakuResources/images/PC Computer - Touhou Kouryuudou Unconnected Marketeers - Bullets Lasers and Items.png

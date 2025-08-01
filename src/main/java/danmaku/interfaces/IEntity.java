@@ -1,5 +1,7 @@
 package danmaku.interfaces;
 
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
 public interface IEntity {
 
     float getX();
@@ -8,7 +10,7 @@ public interface IEntity {
     float getCY();
     float getWidth();
     float getHeight();
-    float update();
-    float render();
+    void update();
+    void render(SpriteBatch sb);
 
 }

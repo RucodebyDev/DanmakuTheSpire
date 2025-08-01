@@ -1,10 +1,14 @@
 package danmaku.characters;
 
+import com.badlogic.gdx.math.Polygon;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.characters.TheSilent;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.screens.charSelect.CharacterOption;
 import danmaku.DanmakuTheSpireMod;
+import danmaku.interfaces.ICollidable;
+
+import java.util.ArrayList;
 
 public class Silent extends AbstractDanmakuChar{
 

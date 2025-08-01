@@ -2,10 +2,14 @@ package danmaku.characters;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Polygon;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.helpers.Hitbox;
 import danmaku.DanmakuTheSpireMod;
+import danmaku.interfaces.ICollidable;
+
+import java.util.ArrayList;
 
 public class Ironclad extends AbstractDanmakuChar{
 

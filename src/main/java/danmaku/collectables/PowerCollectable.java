@@ -1,5 +1,6 @@
 package danmaku.collectables;
 
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Polygon;
 import danmaku.dungeons.AbstractDungeon;
 import danmaku.interfaces.ICollidable;
@@ -15,7 +16,6 @@ public class PowerCollectable extends AbstractCollectable {
 
     @Override
     public void setHitbox(float[] vertices) {
-
     }
 
     @Override
@@ -55,12 +55,10 @@ public class PowerCollectable extends AbstractCollectable {
     }
 
     @Override
-    public float update() {
-        return 0;
+    public void update() {
     }
 
     @Override
-    public float render() {
-        return 0;
+    public void render(SpriteBatch sb) {
     }
 }

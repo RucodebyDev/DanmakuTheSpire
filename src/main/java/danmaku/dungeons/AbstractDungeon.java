@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Vector2;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.helpers.FontHelper;
@@ -24,10 +25,11 @@ public abstract class AbstractDungeon {
     private final static Texture dungeonBack = new Texture(resPath + "dungeonBack.jpg"); // Back of non playable area
     public Texture background; // Back of playable area
     public static float width = Settings.HEIGHT / 3f * 4f; // width of 4:3 resolution
-    public static float sX = (Settings.WIDTH - width) / 2f; // starting X
+    public static float sX = (Settings.WIDTH - width) / 2f; // starting
     public static float frameScale = width / (float)dungeonBack.getWidth();
     public static float resScale = width / 1920.0F; // resolution 4:3 scale
     public static float xScale = resScale; // use this instead Settings.xScale to match 4:3 resolution
+    public static float frameX = sX + 58f * xScale;
     protected static int score = 0, topScore = 0, graze = 0;
     private static final UIStrings strings = CardCrawlGame.languagePack.getUIString(DanmakuTheSpireMod.makeID("AbstractDungeon"));
     public static String[] TEXT = strings.TEXT;
@@ -51,7 +53,7 @@ public abstract class AbstractDungeon {
         sb.draw(background, sX, 0, width, Settings.HEIGHT);
         sb.draw(dungeonBack, sX, 0, width, Settings.HEIGHT);
         sb.setColor(Color.RED);
-        sb.draw(gameFrame, sX + 58f * xScale, 28f * Settings.yScale, gameFrame.getWidth() * frameScale, gameFrame.getHeight() * frameScale);
+        sb.draw(gameFrame, frameX, 28f * Settings.yScale, gameFrame.getWidth() * frameScale, gameFrame.getHeight() * frameScale);
         sb.setColor(Color.WHITE);
         infoPanel.render(sb);
         player.render(sb);
@@ -107,5 +109,9 @@ public abstract class AbstractDungeon {
             offsetY += blockGap * 2f;
             FontHelper.renderFontCentered(sb, FontHelper.bannerNameFont, difficultString, (x + numsX) / 2f, y + offsetY, Settings.GOLD_COLOR, resScale * 1.35f);
         }
+    }
+
+    public static Vector2 getStartingPoint() {
+        return new Vector2(AbstractDungeon.frameX + AbstractDungeon.gameFrame.getWidth() / 2f, Settings.HEIGHT / 10f);
     }
 }
